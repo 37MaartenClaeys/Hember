@@ -2,25 +2,33 @@
 
 ## Repository overview
 
-- This is a static, Dutch-language website for the Hember pop band.
-- The main implementation is `Index.html1/Index.html`; it contains HTML, CSS, and a small inline data/content structure with no build step or framework.
-- `README.md` currently contains only the project name.
-- There is no package manager, test runner, or configured linting setup.
+- Hember is a Dutch-language, static band website.
+- The deployable website is in `docs/`.
+- `docs/index.html` is the complete page: HTML structure, inline CSS, and the inline concert-list script.
+- `docs/concerten.json` is the source for future concert listings. Its records use `datum`, `locatie`, `plaats`, `link`, and `linktekst`.
+- `docs/fotos/` contains the images referenced by the page.
+- There is no package manager, build step, framework, test runner, or configured linter.
 
 ## Editing rules
 
-- Prefer focused changes in `Index.html1/Index.html` unless the task explicitly calls for splitting the site into separate files or adding a toolchain.
-- Preserve the existing single-page structure and Dutch-language navigation and content.
-- Do not replace placeholder band content or external URLs (Spotify, YouTube, Instagram, Facebook, or tickets) with invented real-world details.
-- Keep inline CSS in the existing `<style>` block and use the existing custom properties and named classes unless a consistent reason requires a change.
-- Follow the existing visual design: warm ember/orange accent, plum and ink backgrounds, blush and lilac text, compact spacing, rounded pills, and strong display typography.
-- Keep changes responsive. Preserve the desktop two-column release layout and mobile-first fallback.
-- Preserve accessibility: semantic landmarks, `lang="nl"`, descriptive link text, visible focus styles, sufficient contrast, reduced-motion handling, and appropriate `aria-label` or `role` attributes where needed.
-- Maintain valid HTML and ensure that anchors, heading levels, and section IDs remain coherent.
+- Keep the implementation as a static, dependency-free page unless the user explicitly requests a toolchain or file split.
+- Edit `docs/index.html` for page structure, styling, and inline behavior. Edit `docs/concerten.json` only for concert data.
+- Preserve the existing single-page, Dutch-language structure and section IDs: `muziek`, `concerten`, `over`, and `contact`.
+- Preserve all existing user-facing copy and the placeholder Hember content unless the task explicitly asks to replace it.
+- Do not invent real band members, biographies, booking details, ticket URLs, or social/profile URLs. Leave `#` placeholders or placeholder text as placeholders.
+- Keep CSS in the existing `<style>` block and reuse the variables and component classes in `docs/index.html`.
+- Preserve the current dark ink background, indigo/violet/teal/ice palette, rounded glass panels, responsive fluid typography, and grayscale photo treatment.
+- Keep layout changes responsive, including the mobile fallback and the two-column photo/gallery arrangements.
+- Preserve the inline concert behavior: future dates only, ascending date order, Dutch (`nl-BE`) formatting, a hidden empty state, and a load-error state.
+- Use ISO `YYYY-MM-DD` values in `docs/concerten.json`. Keep optional fields optional and retain safe handling of missing `locatie`, `plaats`, `link`, or `linktekst`.
+- Reference local images with paths relative to `docs/`, and verify that every added image exists and has useful alt text.
+- Preserve semantic landmarks, `lang="nl"`, heading/anchor coherence, visible keyboard focus, sufficient contrast, and reduced-motion behavior.
+- Keep external embedded content privacy-conscious and lazy-loaded where appropriate; preserve `referrerpolicy`, `allow`, and `noopener` for external links.
 
 ## Validation
 
-- For HTML or CSS changes, open the page in a browser and verify desktop and narrow/mobile layouts.
-- Check keyboard focus, anchor navigation, image/cover accessibility, reduced-motion behavior, and the placeholder/href states.
-- Before finishing, inspect the final diff and check for accidental changes outside the requested scope.
-- If a change introduces a build, package script, or test command, document it in `README.md` and keep the instructions updated.
+- There is no automated test suite. Use the smallest relevant checks and test the page as served by a local HTTP server.
+- Validate concert data with `python3 -m json.tool docs/concerten.json`.
+- From the repository root, run `python3 -m http.server 4173 --directory docs`, then check `http://localhost:4173/` and `http://localhost:4173/concerten.json`.
+- After HTML or CSS changes, inspect desktop and narrow/mobile layouts in a browser. Verify navigation, image loading, keyboard focus, contrast, reduced motion, the concert empty/error states, and placeholder links.
+- Inspect the final diff and avoid unrelated changes or adding generated files.
