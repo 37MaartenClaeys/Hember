@@ -1,0 +1,50 @@
+content:
+  - name: concerten
+    label: Concerten
+    type: file
+    path: docs/concerten.json
+    format: json
+    list: true
+    fields:
+      - name: datum
+        label: Datum
+        type: date
+        required: true
+      - name: locatie
+        label: Locatie
+        type: string
+        required: true
+      - name: plaats
+        label: Plaats
+        type: string
+      - name: link
+        label: Ticketlink (optioneel)
+        type: string
+      - name: linktekst
+        label: Tekst van de link (bv. tickets)
+        type: string
+
+  - name: nieuws
+    label: Nieuws
+    type: file
+    path: docs/nieuws.json
+    format: json
+    list: true
+    fields:
+      - name: datum
+        label: Datum
+        type: date
+        required: true
+      - name: titel
+        label: Titel
+        type: string
+        required: true
+      - name: tekst
+        label: Tekst (lege regel = nieuwe alinea)
+        type: text
+      - name: link
+        label: Link (optioneel)
+        type: string
+      - name: linktekst
+        label: Tekst van de link (bv. meer info)
+        type: string
