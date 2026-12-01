@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -92,6 +91,18 @@ figure img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscal
 .photos-2 .photo{aspect-ratio:4/3}
 @media(min-width:640px){.photos-2{grid-template-columns:1fr 1fr}}
 .studio{padding-top:0}
+
+/* gsm (staand scherm): foto's schuiven langzaam van links naar rechts */
+@keyframes pan{from{background-position-x:0%}to{background-position-x:100%}}
+@keyframes pan-img{from{object-position:0% 40%}to{object-position:100% 40%}}
+@media (max-aspect-ratio:1/1){
+  .hero-photo{animation:pan 28s ease-in-out infinite alternate}
+  .photo-wide{aspect-ratio:4/3}
+  .photo-wide img{animation:pan-img 22s ease-in-out infinite alternate}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-photo,.photo-wide img{animation:none}
+}
 </style>
 </head>
 <body>
