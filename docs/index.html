@@ -36,9 +36,20 @@ a:hover{color:var(--ice)}
   animation:drift 20s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(-4%,2%,0) scale(1)}to{transform:translate3d(5%,-4%,0) scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.haze{animation:none}}
-nav{display:flex;justify-content:flex-end;gap:2rem;padding:1.8rem 2rem;font-size:1rem}
-nav a{text-decoration:none;color:var(--ice)}
+
+/* menu: items breken nooit af en vallen niet meer uit beeld */
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:.4rem 2rem;
+  padding:1.8rem 2rem;
+  font-size:1rem;
+}
+nav a{text-decoration:none;color:var(--ice);white-space:nowrap}
 nav a:hover{color:#fff}
+nav a[hidden]{display:none}
+
 .hero-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem 2rem 4.5rem;max-width:72rem;width:100%;margin:0 auto}
 h1{font-weight:200;font-size:clamp(4.5rem,23vw,17rem);line-height:.9;letter-spacing:-.06em;
   background:linear-gradient(180deg,#fff 20%,var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -47,6 +58,17 @@ h1{font-weight:200;font-size:clamp(4.5rem,23vw,17rem);line-height:.9;letter-spac
 .cta{display:inline-block;align-self:flex-start;margin-top:2rem;padding:.8rem 1.8rem;border-radius:999px;text-decoration:none;
   background:rgba(255,255,255,.1);border:1px solid var(--line);backdrop-filter:blur(10px);font-weight:400}
 .cta:hover{background:#fff;color:var(--bg)}
+
+/* gsm: menu verdeeld over de volle breedte, op dezelfde lijn als de titel */
+@media (max-width:600px){
+  nav{
+    justify-content:space-between;
+    gap:.4rem .8rem;
+    padding:1.4rem 1.5rem;
+    font-size:.9rem;
+  }
+  .hero-body{padding-left:1.5rem;padding-right:1.5rem}
+}
 
 section{padding:5.5rem 0;position:relative}
 h2{font-weight:300;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:1.2rem}
